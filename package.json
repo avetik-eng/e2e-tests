@@ -1,0 +1,19 @@
+{
+  "name": "e2e-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end tests for Equity Forge (QA environment)",
+  "scripts": {
+    "test": "playwright test --project=staff --project=public",
+    "test:smoke": "playwright test --project=staff --project=public --grep @smoke",
+    "test:registration": "playwright test --project=registration",
+    "save:staff": "playwright codegen --save-storage=.auth/staff.json https://internal-test.equityforge.io/staff",
+    "save:owner": "playwright codegen --save-storage=.auth/owner.json https://test-ef.equityforge.io/login",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.0.0",
+    "dotenv": "^16.4.0"
+  }
+}
