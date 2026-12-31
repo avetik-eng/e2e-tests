@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
 
-const PUBLIC_URL = process.env.BASE_URL ?? 'https://test-ef.equityforge.io';
-const STAFF_URL = process.env.STAFF_URL ?? 'https://internal-test.equityforge.io';
+const PUBLIC_URL = process.env.BASE_URL || 'https://test-ef.equityforge.io';
+const STAFF_URL = process.env.STAFF_URL || 'https://internal-test.equityforge.io';
 
 export default defineConfig({
   testDir: './tests',
